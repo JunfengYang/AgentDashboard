@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 办公室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Agent 办公室</h1>
+    <p id="summary" class="summary">正在读取 session…</p>
+  </div>
+  <div class="controls">
+    <label>布局
+      <select id="layout">
+        <option value="map">办公室</option>
+        <option value="cards">卡片</option>
+      </select>
+    </label>
+    <span id="pager" class="pager" hidden>
+      <button id="floorDown" type="button" aria-label="下一层楼">▼</button>
+      <span id="floorLabel"></span>
+      <button id="floorUp" type="button" aria-label="上一层楼">▲</button>
+    </span>
+    <label>子代理
+      <select id="window">
+        <option value="0">仅进行中</option>
+        <option value="30">含最近 30 分钟完成的</option>
+        <option value="120">含最近 2 小时完成的</option>
+        <option value="-1" selected>全部</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="showDone" checked> 显示已结束的 session</label>
+    <span id="pulse" class="pulse" title="每 3 秒刷新"></span>
+    <span id="updated" class="updated"></span>
+  </div>
+</header>
+
+<div class="legend" aria-label="图例">
+  <span><i class="dot working"></i>工作中</span>
+  <span><i class="dot attention"></i>需要处理</span>
+  <span><i class="dot waiting"></i>等待中</span>
+  <span><i class="dot idle"></i>待命</span>
+  <span><i class="dot done"></i>已完成</span>
+  <span><i class="dot interrupted"></i>已中断</span>
+</div>
+
+<div id="error" class="error" hidden></div>
+<main id="floor" class="floor" aria-live="polite"></main>
+<p id="empty" class="empty" hidden>当前没有可显示的 session。</p>
+
+<aside id="drawer" class="drawer" hidden aria-label="详情">
+  <button id="drawerClose" class="drawer-close" aria-label="关闭">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<!--INITIAL_STATE-->
+<script src="app.js"></script>
+</body>
+</html>
